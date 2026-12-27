@@ -1,7 +1,9 @@
 
+import java.util.ArrayList;
+
 public class EmployeeWage {
 
-    // Class variables (shared constants)
+    // Class variables
     static final int WAGE_PER_HOUR = 20;
     static final int FULL_TIME = 1;
     static final int PART_TIME = 2;
@@ -16,6 +18,14 @@ public class EmployeeWage {
     int totalWorkingDays = 0;
     int totalWorkingHours = 0;
     int totalMonthlyWage = 0;
+
+    // Collection to store daily wages
+    ArrayList<Integer> dailyWages = new ArrayList<>();
+
+    // Static class method to calculate daily wage
+    static int calculateDailyWage(int workingHours) {
+        return workingHours * WAGE_PER_HOUR;
+    }
 
     // Method to calculate daily working hours
     int getWorkingHours() {
@@ -46,7 +56,7 @@ public class EmployeeWage {
         }
     }
 
-    // Method to calculate monthly wage
+    // Calculate monthly wage
     void calculateMonthlyWage() {
 
         while (totalWorkingDays < MAX_WORKING_DAYS
@@ -65,17 +75,20 @@ public class EmployeeWage {
                 workingHours = remainingHours;
             }
 
-            int dailyWage = workingHours * WAGE_PER_HOUR;
+            int dailyWage =
+                    EmployeeWage.calculateDailyWage(workingHours);
 
             totalWorkingHours += workingHours;
             totalMonthlyWage += dailyWage;
+
+            dailyWages.add(dailyWage);
 
             System.out.println("Working Hours: " + workingHours);
             System.out.println("Daily Wage: Rs. " + dailyWage);
         }
     }
 
-    // Method to display final summary
+    // Display final summary
     void displaySummary() {
 
         System.out.println("\n----- Monthly Wage Summary -----");
