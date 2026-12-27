@@ -22,13 +22,18 @@ public class EmployeeWage {
     // Collection to store daily wages
     ArrayList<Integer> dailyWages = new ArrayList<>();
 
-    // Static class method to calculate daily wage
+    // UC7: Calculate daily wage using class variable
     static int calculateDailyWage(int workingHours) {
         return workingHours * WAGE_PER_HOUR;
     }
 
-    // Method to calculate daily working hours
-    int getWorkingHours() {
+    // UC8: Calculate daily wage using company-specific parameters
+    static int calculateDailyWage(int workingHours, int wagePerHour) {
+        return workingHours * wagePerHour;
+    }
+
+    // Calculate daily working hours
+    static int getWorkingHours() {
 
         int attendance = (int) (Math.random() * 2);
 
@@ -56,7 +61,7 @@ public class EmployeeWage {
         }
     }
 
-    // Calculate monthly wage
+    // UC1-UC7: Calculate monthly wage
     void calculateMonthlyWage() {
 
         while (totalWorkingDays < MAX_WORKING_DAYS
@@ -88,7 +93,7 @@ public class EmployeeWage {
         }
     }
 
-    // Display final summary
+    // Display monthly wage summary
     void displaySummary() {
 
         System.out.println("\n----- Monthly Wage Summary -----");
@@ -98,5 +103,51 @@ public class EmployeeWage {
         System.out.println("Total Monthly Wage: Rs. " + totalMonthlyWage);
 
         System.out.println("Daily Wages: " + dailyWages);
+    }
+
+    // UC8: Calculate employee wage for multiple companies
+    static int calculateEmployeeWage(
+            String companyName,
+            int wagePerHour,
+            int workingDays,
+            int maxWorkingHours) {
+
+        int totalWorkingDays = 0;
+        int totalWorkingHours = 0;
+        int totalWage = 0;
+
+        System.out.println("\n===== " + companyName + " =====");
+
+        while (totalWorkingDays < workingDays
+                && totalWorkingHours < maxWorkingHours) {
+
+            totalWorkingDays++;
+
+            System.out.println("\nDay " + totalWorkingDays);
+
+            int dailyWorkingHours = getWorkingHours();
+
+            int remainingHours = maxWorkingHours - totalWorkingHours;
+
+            if (dailyWorkingHours > remainingHours) {
+                dailyWorkingHours = remainingHours;
+            }
+
+            int dailyWage = calculateDailyWage(
+                    dailyWorkingHours, wagePerHour);
+
+            totalWorkingHours += dailyWorkingHours;
+            totalWage += dailyWage;
+
+            System.out.println("Working Hours: " + dailyWorkingHours);
+            System.out.println("Daily Wage: Rs. " + dailyWage);
+        }
+
+        System.out.println("\n----- " + companyName + " Summary -----");
+        System.out.println("Total Working Days: " + totalWorkingDays);
+        System.out.println("Total Working Hours: " + totalWorkingHours);
+        System.out.println("Total Wage: Rs. " + totalWage);
+
+        return totalWage;
     }
 }
