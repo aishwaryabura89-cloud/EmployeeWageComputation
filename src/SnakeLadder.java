@@ -1,24 +1,40 @@
+
 public class SnakeLadder {
 
     public static void main(String[] args) {
 
         System.out.println("Welcome to Snake and Ladder Game");
 
-        // UC1: Starting Position
-        int position = 0;
+        // UC7: Two Players
+        int player1Position = 0;
+        int player2Position = 0;
 
-        // UC4: Repeat until position reaches 100
-        while (position < 100) {
+        int diceRollCount = 0;
 
-            System.out.println("\nCurrent Position: " + position);
+        int currentPlayer = 1;
 
-            // UC2: Roll the Die
+        // Continue until one player reaches 100
+        while (player1Position < 100 && player2Position < 100) {
+
+            System.out.println("\nPlayer " + currentPlayer + "'s Turn");
+
             int dice = (int) (Math.random() * 6) + 1;
+
+            diceRollCount++;
 
             System.out.println("Dice Rolled: " + dice);
 
-            // UC3: Generate Option
             int option = (int) (Math.random() * 3);
+
+            boolean ladder = false;
+
+            int currentPosition;
+
+            if (currentPlayer == 1) {
+                currentPosition = player1Position;
+            } else {
+                currentPosition = player2Position;
+            }
 
             switch (option) {
 
@@ -28,24 +44,57 @@ public class SnakeLadder {
 
                 case 1:
                     System.out.println("Option: Ladder");
-                    position = position + dice;
+
+                    if (currentPosition + dice <= 100) {
+                        currentPosition += dice;
+                    } else {
+                        System.out.println("Move exceeds 100. Stay at same position.");
+                    }
+
+                    ladder = true;
                     break;
 
                 case 2:
                     System.out.println("Option: Snake");
-                    position = position - dice;
+
+                    currentPosition -= dice;
+
+                    if (currentPosition < 0) {
+                        currentPosition = 0;
+                    }
                     break;
             }
 
-            // Restart if position becomes negative
-            if (position < 0) {
-                position = 0;
+            // Update the current player's position
+            if (currentPlayer == 1) {
+                player1Position = currentPosition;
+            } else {
+                player2Position = currentPosition;
             }
 
-            System.out.println("New Position: " + position);
+            System.out.println("Player 1 Position: " + player1Position);
+            System.out.println("Player 2 Position: " + player2Position);
+
+            // Ladder gives another turn
+            if (!ladder) {
+
+                if (currentPlayer == 1) {
+                    currentPlayer = 2;
+                } else {
+                    currentPlayer = 1;
+                }
+            }
         }
 
-        System.out.println("\nPlayer Reached Position 100!");
-        System.out.println("Game Over");
+        // Declare Winner
+        System.out.println("\n----- Game Over -----");
+
+        if (player1Position == 100) {
+            System.out.println("Player 1 Wins!");
+        } else {
+            System.out.println("Player 2 Wins!");
+        }
+
+        System.out.println("Total Dice Rolls: " + diceRollCount);
     }
 }
