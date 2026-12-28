@@ -9,7 +9,7 @@ public class EmployeeWage {
     static final int PART_TIME = 2;
 
     static final int FULL_DAY_HOURS = 8;
-    static final int PART_TIME_HOURS = 4;
+    static final int PART_TIME_HOURS = 8;
 
     static final int MAX_WORKING_DAYS = 20;
     static final int MAX_WORKING_HOURS = 100;
