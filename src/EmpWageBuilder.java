@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 
-public class EmpWageBuilder {
-
+public class EmpWageBuilder implements IComputeEmpWage {
     // Store multiple company objects
     private ArrayList<CompanyEmpWage> companyList;
 
@@ -62,5 +61,17 @@ public class EmpWageBuilder {
 
             company.displayWage();
         }
+    }
+    @Override
+    public int getTotalWage(String companyName) {
+
+        for (CompanyEmpWage company : companyList) {
+
+            if (company.companyName.equals(companyName)) {
+                return company.totalWage;
+            }
+        }
+
+        return -1;
     }
 }
