@@ -3,7 +3,6 @@ import java.util.ArrayList;
 
 public class EmpWageBuilder implements IComputeEmpWage {
 
-    // Store multiple company objects using ArrayList
     private ArrayList<CompanyEmpWage> companyList;
 
     // Constructor
@@ -35,7 +34,6 @@ public class EmpWageBuilder implements IComputeEmpWage {
             company.totalWorkingHours = 0;
             company.totalWage = 0;
 
-            // Clear previous daily wage records
             company.dailyWages.clear();
 
             System.out.println("\n===== " + company.companyName + " =====");
@@ -56,22 +54,19 @@ public class EmpWageBuilder implements IComputeEmpWage {
                     dailyWorkingHours = remainingHours;
                 }
 
-                // Calculate daily wage
                 int dailyWage = EmployeeWage.calculateDailyWage(
                         dailyWorkingHours, company.wagePerHour);
 
-                // Update total working hours and wage
                 company.totalWorkingHours += dailyWorkingHours;
                 company.totalWage += dailyWage;
 
-                // UC12: Store each day's wage in ArrayList
+                // UC12: Store daily wage
                 company.dailyWages.add(dailyWage);
 
                 System.out.println("Working Hours: " + dailyWorkingHours);
                 System.out.println("Daily Wage: Rs. " + dailyWage);
             }
 
-            // Display company summary
             company.displayWage();
         }
     }

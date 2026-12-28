@@ -1,10 +1,10 @@
+
 public class Main {
 
     public static void main(String[] args) {
 
         System.out.println("Welcome to Employee Wage Computation Program");
 
-        // UC11: Interface approach
         EmpWageBuilder builder = new EmpWageBuilder();
 
         // Add companies
@@ -15,7 +15,7 @@ public class Main {
         // Calculate wages
         builder.calculateWage();
 
-        // Display total wage by company
+        // UC13: Query total wage by company
         System.out.println("\nCompany A Total Wage: Rs. "
                 + builder.getTotalWage("Company A"));
 
