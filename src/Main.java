@@ -1,24 +1,29 @@
-
 public class Main {
 
     public static void main(String[] args) {
 
         System.out.println("Welcome to Employee Wage Computation Program");
 
-        // UC1-UC7: Employee wage computation
-        EmployeeWage employee = new EmployeeWage();
+        // UC9: Create wage builders for different companies
 
-        employee.calculateMonthlyWage();
+        EmpWageBuilder companyA =
+                new EmpWageBuilder("Company A", 20, 20, 100);
 
-        employee.displaySummary();
+        EmpWageBuilder companyB =
+                new EmpWageBuilder("Company B", 25, 24, 120);
 
-        // UC8: Calculate wages for multiple companies
+        // Calculate wages for each company
+        companyA.calculateWage();
+        companyB.calculateWage();
 
-        EmployeeWage.calculateEmployeeWage(
-                "Company A", 20, 20, 100);
+        // Display total wages
+        System.out.println("\n===== Final Wage Details =====");
 
-        EmployeeWage.calculateEmployeeWage(
-                "Company B", 25, 24, 120);
+        System.out.println(companyA.getCompanyName()
+                + " Total Wage: Rs. " + companyA.getTotalWage());
+
+        System.out.println(companyB.getCompanyName()
+                + " Total Wage: Rs. " + companyB.getTotalWage());
 
         System.out.println("\nThank You");
     }
