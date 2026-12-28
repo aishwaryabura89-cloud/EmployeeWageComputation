@@ -1,7 +1,9 @@
+
 import java.util.ArrayList;
 
 public class EmpWageBuilder implements IComputeEmpWage {
-    // Store multiple company objects
+
+    // Store multiple company objects using ArrayList
     private ArrayList<CompanyEmpWage> companyList;
 
     // Constructor
@@ -10,6 +12,7 @@ public class EmpWageBuilder implements IComputeEmpWage {
     }
 
     // Add a company
+    @Override
     public void addCompany(String companyName, int wagePerHour,
                            int workingDays, int maxWorkingHours) {
 
@@ -23,6 +26,7 @@ public class EmpWageBuilder implements IComputeEmpWage {
     }
 
     // Calculate wage for all companies
+    @Override
     public void calculateWage() {
 
         for (CompanyEmpWage company : companyList) {
@@ -30,6 +34,9 @@ public class EmpWageBuilder implements IComputeEmpWage {
             company.totalWorkingDays = 0;
             company.totalWorkingHours = 0;
             company.totalWage = 0;
+
+            // Clear previous daily wage records
+            company.dailyWages.clear();
 
             System.out.println("\n===== " + company.companyName + " =====");
 
@@ -49,19 +56,27 @@ public class EmpWageBuilder implements IComputeEmpWage {
                     dailyWorkingHours = remainingHours;
                 }
 
+                // Calculate daily wage
                 int dailyWage = EmployeeWage.calculateDailyWage(
                         dailyWorkingHours, company.wagePerHour);
 
+                // Update total working hours and wage
                 company.totalWorkingHours += dailyWorkingHours;
                 company.totalWage += dailyWage;
+
+                // UC12: Store each day's wage in ArrayList
+                company.dailyWages.add(dailyWage);
 
                 System.out.println("Working Hours: " + dailyWorkingHours);
                 System.out.println("Daily Wage: Rs. " + dailyWage);
             }
 
+            // Display company summary
             company.displayWage();
         }
     }
+
+    // UC13: Get total wage by company name
     @Override
     public int getTotalWage(String companyName) {
 
