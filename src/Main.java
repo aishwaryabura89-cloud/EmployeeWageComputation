@@ -4,26 +4,16 @@ public class Main {
 
         System.out.println("Welcome to Employee Wage Computation Program");
 
-        // UC9: Create wage builders for different companies
+        // UC10: One builder manages multiple companies
+        EmpWageBuilder builder = new EmpWageBuilder();
 
-        EmpWageBuilder companyA =
-                new EmpWageBuilder("Company A", 20, 20, 100);
+        // Add companies
+        builder.addCompany("Company A", 20, 20, 100);
+        builder.addCompany("Company B", 25, 24, 120);
+        builder.addCompany("Company C", 30, 22, 110);
 
-        EmpWageBuilder companyB =
-                new EmpWageBuilder("Company B", 25, 24, 120);
-
-        // Calculate wages for each company
-        companyA.calculateWage();
-        companyB.calculateWage();
-
-        // Display total wages
-        System.out.println("\n===== Final Wage Details =====");
-
-        System.out.println(companyA.getCompanyName()
-                + " Total Wage: Rs. " + companyA.getTotalWage());
-
-        System.out.println(companyB.getCompanyName()
-                + " Total Wage: Rs. " + companyB.getTotalWage());
+        // Calculate wages for all companies
+        builder.calculateWage();
 
         System.out.println("\nThank You");
     }

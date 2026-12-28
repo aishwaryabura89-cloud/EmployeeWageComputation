@@ -1,73 +1,66 @@
+import java.util.ArrayList;
+
 public class EmpWageBuilder {
 
-    // Company details
-    private String companyName;
-    private int wagePerHour;
-    private int workingDays;
-    private int maxWorkingHours;
-
-    // Employee wage details
-    private int totalWorkingDays;
-    private int totalWorkingHours;
-    private int totalWage;
+    // Store multiple company objects
+    private ArrayList<CompanyEmpWage> companyList;
 
     // Constructor
-    public EmpWageBuilder(String companyName, int wagePerHour,
-                          int workingDays, int maxWorkingHours) {
-
-        this.companyName = companyName;
-        this.wagePerHour = wagePerHour;
-        this.workingDays = workingDays;
-        this.maxWorkingHours = maxWorkingHours;
+    public EmpWageBuilder() {
+        companyList = new ArrayList<>();
     }
 
-    // Calculate employee wage
+    // Add a company
+    public void addCompany(String companyName, int wagePerHour,
+                           int workingDays, int maxWorkingHours) {
+
+        CompanyEmpWage company = new CompanyEmpWage(
+                companyName, wagePerHour,
+                workingDays, maxWorkingHours);
+
+        companyList.add(company);
+
+        System.out.println(companyName + " added successfully!");
+    }
+
+    // Calculate wage for all companies
     public void calculateWage() {
 
-        totalWorkingDays = 0;
-        totalWorkingHours = 0;
-        totalWage = 0;
+        for (CompanyEmpWage company : companyList) {
 
-        System.out.println("\n===== " + companyName + " =====");
+            company.totalWorkingDays = 0;
+            company.totalWorkingHours = 0;
+            company.totalWage = 0;
 
-        while (totalWorkingDays < workingDays
-                && totalWorkingHours < maxWorkingHours) {
+            System.out.println("\n===== " + company.companyName + " =====");
 
-            totalWorkingDays++;
+            while (company.totalWorkingDays < company.workingDays
+                    && company.totalWorkingHours < company.maxWorkingHours) {
 
-            System.out.println("\nDay " + totalWorkingDays);
+                company.totalWorkingDays++;
 
-            int dailyWorkingHours = EmployeeWage.getWorkingHours();
+                System.out.println("\nDay " + company.totalWorkingDays);
 
-            int remainingHours = maxWorkingHours - totalWorkingHours;
+                int dailyWorkingHours = EmployeeWage.getWorkingHours();
 
-            if (dailyWorkingHours > remainingHours) {
-                dailyWorkingHours = remainingHours;
+                int remainingHours =
+                        company.maxWorkingHours - company.totalWorkingHours;
+
+                if (dailyWorkingHours > remainingHours) {
+                    dailyWorkingHours = remainingHours;
+                }
+
+                int dailyWage = EmployeeWage.calculateDailyWage(
+                        dailyWorkingHours, company.wagePerHour);
+
+                company.totalWorkingHours += dailyWorkingHours;
+                company.totalWage += dailyWage;
+
+                System.out.println("Working Hours: " + dailyWorkingHours);
+                System.out.println("Daily Wage: Rs. " + dailyWage);
             }
 
-            int dailyWage = EmployeeWage.calculateDailyWage(
-                    dailyWorkingHours, wagePerHour);
-
-            totalWorkingHours += dailyWorkingHours;
-            totalWage += dailyWage;
-
-            System.out.println("Working Hours: " + dailyWorkingHours);
-            System.out.println("Daily Wage: Rs. " + dailyWage);
+            company.displayWage();
         }
-
-        System.out.println("\n----- " + companyName + " Summary -----");
-        System.out.println("Total Working Days: " + totalWorkingDays);
-        System.out.println("Total Working Hours: " + totalWorkingHours);
-        System.out.println("Total Wage: Rs. " + totalWage);
-    }
-
-    // Return company name
-    public String getCompanyName() {
-        return companyName;
-    }
-
-    // Return total wage
-    public int getTotalWage() {
-        return totalWage;
     }
 }
